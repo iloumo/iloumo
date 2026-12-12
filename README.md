@@ -58,12 +58,14 @@ npm run build
 
 本项目已在 [next.config.ts](next.config.ts) 启用 `output: "export"`（静态构建产物在 `out/` 目录），并配置了 [cloudflare.config.ts](cloudflare.config.ts) 使用 **Cloudflare Workers Static Assets** 托管 `iloumo.com` 与 `www.iloumo.com`：
 
-- **本地一键发布：**
+- **方案 A · 本地一键发布：**
   ```bash
-  npx cf auth login   # 首次登录 Cloudflare 账号
+  npx cf auth login   # 首次登录 Cloudflare 账号（已登录可跳过）
   npm run deploy      # 自动执行 npm run build && cf deploy ./out
   ```
-- **Git 自动部署（Cloudflare Workers Builds）：** 在 Cloudflare Dashboard → Workers & Pages 导入 `iloumo/iloumo`，构建命令填 `npm run build`，部署命令填 `npx cf deploy ./out`，即可在每次推送 `main` 后自动更新上线。
+- **方案 B · Git `push` 自动发布：**
+  - **GitHub Actions（推荐，已内置 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)）：** 在 GitHub 仓库 `Settings → Secrets and variables → Actions` 添加 `CLOUDFLARE_API_TOKEN`（含 Workers Scripts Edit / Workers Routes Edit / Zone DNS Edit 权限），以后每次推送 `main` 即自动构建、预检并部署上线。
+  - **或使用 Cloudflare Workers Builds：** 在 Cloudflare Dashboard → Workers & Pages → `iloumo` → Settings → Build 连接仓库 `iloumo/iloumo`（构建命令 `npm run build`，部署命令 `npx cf deploy ./out`）。
 
 ---
 
