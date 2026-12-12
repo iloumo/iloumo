@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --base-bg: #0f172a;
+  --base-surface: #1e293b;
+  --base-orange: #ff6b00;
+  --base-cyan: #00e5ff;
+}
+
+@theme inline {
+  --font-display: var(--font-display), "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background-color: var(--base-bg);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(255, 107, 0, 0.14), transparent 34%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    var(--font-display), system-ui, -apple-system, sans-serif;
+}
+
+/* Native <dialog> modal scroll-containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100vw - 1.5rem);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+dialog[open].base-dialog {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes radar-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.18);
+  }
+}
+
+.radar-ping {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar-ping {
+    animation: radar-pulse 2.2s ease-in-out infinite;
+  }
+}
