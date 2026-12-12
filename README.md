@@ -56,10 +56,14 @@ npm run build
 
 ## 🌐 部署与域名绑定 (`iloumo.com`)
 
-本项目已在 `next.config.ts` 启用 `output: "export"`（静态构建产物在 `out/` 目录），可直接零费用部署到：
+本项目已在 [next.config.ts](next.config.ts) 启用 `output: "export"`（静态构建产物在 `out/` 目录），并配置了 [cloudflare.config.ts](cloudflare.config.ts) 使用 **Cloudflare Workers Static Assets** 托管 `iloumo.com` 与 `www.iloumo.com`：
 
-- **Vercel**：导入 GitHub 仓库 `iloumo/iloumo`，保持默认 Next.js 配置即可自动部署，并在 Project Settings → Domains 绑定 `iloumo.com`。
-- **Cloudflare Pages**：连接仓库 `iloumo/iloumo`，构建命令填 `npm run build`，输出目录填 `out`，然后绑定自定义域名 `iloumo.com`。
+- **本地一键发布：**
+  ```bash
+  npx cf auth login   # 首次登录 Cloudflare 账号
+  npm run deploy      # 自动执行 npm run build && cf deploy ./out
+  ```
+- **Git 自动部署（Cloudflare Workers Builds）：** 在 Cloudflare Dashboard → Workers & Pages 导入 `iloumo/iloumo`，构建命令填 `npm run build`，部署命令填 `npx cf deploy ./out`，即可在每次推送 `main` 后自动更新上线。
 
 ---
 
