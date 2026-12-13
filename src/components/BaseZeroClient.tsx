@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Compass, Gamepad2, Globe, Radio, Sparkles, UserCheck } from "lucide-react";
+import { BookOpen, Compass, Gamepad2, Globe, Radio, Sparkles, UserCheck } from "lucide-react";
 import { CATEGORIES, CATEGORY_MAP, type BaseCard, type CardCategory } from "@/lib/types";
 import { AboutCommanderModal } from "./AboutCommanderModal";
 import { BaseLogo } from "./BaseLogo";
@@ -112,8 +113,16 @@ export function BaseZeroClient({ cards }: BaseZeroClientProps) {
             })}
           </nav>
 
-          {/* Right: About & Language Toggle */}
+          {/* Right: Novels Link, About & Language Toggle */}
           <div className="order-2 flex items-center gap-2 lg:order-3">
+            <Link
+              href="/novels"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25 hover:text-white"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>{lang === "zh" ? "小说" : "Novels"}</span>
+            </Link>
+
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
@@ -182,6 +191,14 @@ export function BaseZeroClient({ cards }: BaseZeroClientProps) {
                     <span>{lang === "zh" ? "试玩反应速度雷达" : "Play Reaction Radar"}</span>
                   </button>
                 )}
+
+                <Link
+                  href="/novels"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3.5 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  <span>{lang === "zh" ? "小说作品架 · 超能装甲兵团" : "Novels Shelf"}</span>
+                </Link>
               </div>
             </div>
 
